@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Menu, X, Heart, LogOut, ArrowRight } from 'lucide-react';
+import { ArrowUpRight, Menu, X, LogOut } from 'lucide-react';
 import { useStore } from '../lib/store';
-import { backend, contactEmail } from '../lib/backend';
+import { backend } from '../lib/backend';
 
 export function Layout({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
@@ -88,17 +88,14 @@ export function Layout({ children }: { children: ReactNode }) {
     {mobile && open && <button className="menu-backdrop" aria-label="Cerrar menú de navegación" tabIndex={-1} onClick={dismiss} />}
     <main id="contenido" tabIndex={-1} aria-hidden={mobile && open ? true : undefined}>{children}</main>
     <footer className="site-footer" aria-hidden={mobile && open ? true : undefined}>
-      <div className="container footer-top">
-        <div><Link to="/" className="brand" aria-label="Manquehue, inicio"><img className="brand-logo" src="/images/logollama-sinfondo.png" alt="" width={44} height={44} decoding="async" />manquehue.</Link><p>Libros que nos acercan a Cristo.<br />Lecturas que nos acercan entre nosotros.</p></div>
-        <div className="footer-links">
-          <Link to="/biblioteca">Explorar el librero <ArrowUpRight size={15} /></Link>
-          <Link to="/sobre">Jóvenes Manquehue <ArrowUpRight size={15} /></Link>
-          <Link to="/convivencia">Convivencia y privacidad <ArrowUpRight size={15} /></Link>
-          {contactEmail ? <a href={`mailto:${contactEmail}`}>Hablemos <ArrowUpRight size={15} /></a> : <Link to="/contacto">Contacto <ArrowUpRight size={15} /></Link>}
-        </div>
-        <Link to="/entrar" className="footer-invite">Tu próxima lectura<br />empieza con un encuentro.<ArrowRight size={24} /></Link>
+      <div className="container footer-brand">
+        <Link to="/" className="brand" aria-label="Jóvenes Manquehue, inicio">
+          <img className="brand-logo" src="/images/logollama-sinfondo.png" alt="" width={44} height={44} />
+          Jóvenes Manquehue
+        </Link>
+        <p>Un buen libro espiritual siempre conduce a la palabra de Dios.</p>
       </div>
-      <div className="container footer-bottom"><span>Una iniciativa de Jóvenes Manquehue</span><span>Hecho para compartir <Heart size={12} /></span></div>
+      <div className="container footer-bottom"><span>Una iniciativa de Jóvenes Manquehue</span></div>
     </footer>
   </>;
 }
