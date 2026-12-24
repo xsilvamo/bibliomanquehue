@@ -44,3 +44,10 @@ describe('Finished reads and reader identity', () => {
     expect(validateReaderName('Ana','Pérez')).toBeNull();
   });
 });
+
+it('finds a book by either its primary or secondary category',()=>{
+ const book={...books[0],secondary_categories:['Testimonios']};
+ expect(filterBooks([book],'maria','Testimonios')).toEqual([book]);
+ expect(filterBooks([book],'',book.category)).toEqual([book]);
+ expect(filterBooks([book],'','Espiritualidad')).toEqual([]);
+});

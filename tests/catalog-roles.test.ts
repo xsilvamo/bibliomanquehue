@@ -23,6 +23,14 @@ it('allows helpers to add and edit catalog fields but never archive, feature, de
  const [book]=await as(null,'select * from public.books where title=$1',[payload.title]);
  expect(book.archived).toBe(false);expect(book.featured).toBe(false);
  await as(helper,'select public.save_catalog_book($1::jsonb,$2)',[JSON.stringify({...payload,title:'Editado',id:reader,archived:true,featured:true}),book.id]);
+ expect(book.availability).toBe('unknown');
+ const save=(values:object)=>as(helper,'select public.save_catalog_book($1::jsonb,$2)',[JSON.stringify({...payload,title:'Editado',...values}),book.id]);
+ await save({availability:'loaned',secondary_categories:['Testimonios','Oración y vida monástica']});
+ await save({});
+ expect((await as(null,'select availability,secondary_categories from public.books where id=$1',[book.id]))[0]).toEqual({availability:'loaned',secondary_categories:['Testimonios','Oración y vida monástica']});
+ await expect(save({availability:'invalid'})).rejects.toThrow();
+ await expect(save({secondary_categories:['Otra']})).rejects.toThrow();
+ await expect(save({secondary_categories:['Espiritualidad']})).rejects.toThrow();
  expect((await as(null,'select title from public.books where id=$1',[book.id]))[0].title).toBe('Editado');
  await expect(as(helper,'update public.books set archived=true where id=$1',[book.id])).resolves.toEqual([]);
  expect((await as(null,'select archived from public.books where id=$1',[book.id]))[0].archived).toBe(false);
