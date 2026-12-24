@@ -34,4 +34,4 @@ export function ReflectionCard({reflection}:{reflection:Reflection}){
   {book&&<Link to={`/biblioteca/${book.id}`} className="reflection-book"><BookOpen size={15}/>{book.title}<ArrowUpRight size={15}/></Link>}
  </article>;
 }
-export function SectionHead({eyebrow,title,link,to}:{eyebrow:string;title:string;link?:string;to?:string}){return <div className="section-head"><div><span className="eyebrow">{eyebrow}</span><h2>{title}</h2></div>{link&&to&&<Link to={to} className="text-link">{link}<ArrowRight size={18}/></Link>}</div>;}
+export function SectionHead({eyebrow,title,link,to}:{eyebrow?:string;title:string;link?:string;to?:string}){return <div className="section-head"><div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h2>{title}</h2></div>{link&&to&&<Link to={to} className="text-link">{link}<ArrowRight size={18}/></Link>}</div>;}

@@ -70,7 +70,7 @@ it('shows only three reflections on home while the reflections menu retains all 
  expect(host.querySelectorAll('.reflection-card')).toHaveLength(3);
  expect(host.textContent).not.toContain('Reflexión número 4');
  expect(host.textContent).not.toContain('Reflexión número 5');
- const allLink=Array.from(host.querySelectorAll('a')).find(a=>a.textContent?.startsWith('Leer las reflexiones'));
+ const allLink=Array.from(host.querySelectorAll('a')).find(a=>a.textContent?.startsWith('Leer todas'));
  expect(allLink?.getAttribute('href')).toBe('/reflexiones');
  await act(async()=>root.render(<MemoryRouter><Reflections/></MemoryRouter>));
  expect(host.querySelectorAll('.reflection-card')).toHaveLength(5);

@@ -208,3 +208,19 @@ h1, h2, h3, .book-author, .reflection-book, .footer-invite { overflow-wrap: anyw
   .read-book-control > .button { width: 100%; }
   .ranking-help { font-size: 14px; }
 }
+
+.footer-brand { text-align: center; padding-bottom: 32px; }
+.footer-brand .brand { flex-direction: column; font-size: clamp(26px, 5vw, 36px); }
+.footer-brand p { margin: 14px auto 0; }
+.category-grid .category-card {
+  display: flex;
+  align-items: center;
+  min-height: 106px;
+  padding: 22px 36px 22px 18px;
+}
+.category-grid .category-card h3 { margin: 0; max-width: none; }
+.category-grid .category-card > svg:last-child { top: 50%; transform: translateY(-50%); right: 12px; }
+.join-banner h2 { max-width: 36ch; margin: 0; }
+@media (max-width: 680px) {
+  .last-section .join-banner { display: flex; flex-direction: column; align-items: flex-start; }
+}

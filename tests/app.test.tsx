@@ -14,7 +14,7 @@ describe('Public site with no invented inventory', () => {
   it('shows the real empty catalogue and navigates to the library', async () => {
     await page();
     expect(host.querySelector('h1')?.textContent).toMatch(/Una lectura/i);
-    await click('Explorar la biblioteca');
+    await click('Biblioteca');
     expect(host.querySelector('h1')?.textContent).toBe('Nuestra biblioteca');
     expect(host.textContent).toContain('El librero está por abrir');
     expect(host.querySelector('input[type="search"]')?.getAttribute('aria-label')).toBe('Buscar por título o autor');
@@ -38,7 +38,7 @@ describe('Public site with no invented inventory', () => {
     const toggle=host.querySelector<HTMLButtonElement>('button[aria-label="Abrir menú"]')!;
     await act(async()=>toggle.click());
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    await click('Sobre Manquehue');
+    await click('Quiénes somos');
     expect(host.querySelector('h1')?.textContent).toMatch(/Un librero que sigue/);
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
   });

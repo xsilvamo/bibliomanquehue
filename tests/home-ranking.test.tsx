@@ -13,7 +13,7 @@ async function page(){host=document.createElement('div');document.body.append(ho
 it('shows confirmed-reader order rather than admin featured status',async()=>{
  await page();
  expect(Array.from(host.querySelectorAll('.book-card h3')).map(el=>el.textContent)).toEqual(['Más leído','Destacado anterior']);
- expect(host.textContent).toContain('Los más leídos');
+ expect(host.textContent).toContain('Los libros más leídos');
  expect(host.textContent).toContain('5 lectores');
 });
 it('does not invent a most-read ranking when no reader has confirmed a book',async()=>{
