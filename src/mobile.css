@@ -224,3 +224,11 @@ h1, h2, h3, .book-author, .reflection-book, .footer-invite { overflow-wrap: anyw
 @media (max-width: 680px) {
   .last-section .join-banner { display: flex; flex-direction: column; align-items: flex-start; }
 }
+
+.availability { display:flex; gap:7px; align-items:center; font-size:13px; margin:8px 0; }
+.availability::before { content:""; width:9px; height:9px; border-radius:50%; background:#77746c; }
+.availability.available::before { background:#34704a; }
+.availability.loaned::before { background:#b85416; }
+.secondary-categories { grid-column:1/-1; border:1px solid #d9d2c4; border-radius:6px; padding:12px; font-size:14px; }
+.book-editor .secondary-categories label, .available-only { display:flex; flex-direction:row; align-items:center; gap:9px; min-height:36px; font-size:14px; cursor:pointer; }
+.book-editor .secondary-categories input, .available-only input { width:18px; height:18px; margin:0; accent-color:#45644b; }

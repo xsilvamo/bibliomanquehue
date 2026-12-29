@@ -1,6 +1,11 @@
 export const categories = ['Espiritualidad', 'Biblia y lectio divina', 'Vida cristiana y formación', 'Testimonios', 'Oración y vida monástica'] as const;
 export type Category = typeof categories[number];
-export type Book = {id:string; title:string; author:string; category:Category; description:string; isbn:string; cover_url:string|null; featured:boolean; archived:boolean; created_at:string};
+export const availabilityLabels = {unknown:'Por confirmar', available:'Disponible', loaned:'Prestado'} as const;
+type CatalogFields = {secondary_categories?: Category[]; availability?: keyof typeof availabilityLabels};
+export function bookCategories(book:{category:string;secondary_categories?:string[]}) {
+  return [...new Set([book.category,...(book.secondary_categories ?? [])])];
+}
+export type Book = CatalogFields & {id:string; title:string; author:string; category:Category; description:string; isbn:string; cover_url:string|null; featured:boolean; archived:boolean; created_at:string};
 export type Profile = {id:string; alias:string|null; first_name:string|null; last_name:string|null; bio:string; created_at:string};
 export type Member = {user_id:string; role:'reader'|'helper'|'admin'; suspended:boolean};
 export type Reflection = {id:string; book_id:string; author_id:string; body:string|null; featured:boolean; published_at:string|null; created_at:string};
@@ -10,7 +15,7 @@ export type Invitation = {email:string; active:boolean; created_at:string};
 export const normalize = (text:string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').trim();
 export function filterBooks<T extends {title:string;author:string;category:string}>(books:T[], query:string, category:string):T[] {
   const q=normalize(query);
-  return books.filter(b => (!category || b.category===category) && (!q || normalize(`${b.title} ${b.author}`).includes(q)));
+  return books.filter(b => (!category || bookCategories(b).includes(category)) && (!q || normalize(`${b.title} ${b.author}`).includes(q)));
 }
 export const characterCount = (text:string) => [...text].length;
 export function validateReflection(text:string):string|null {

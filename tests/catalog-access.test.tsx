@@ -24,8 +24,12 @@ it('offers helpers only adding and editing and saves edited fields through the r
  expect(host.textContent).toContain('Libro existente');
  for(const word of ['Importar CSV','Archivar','Borrar','Lectores e invitaciones','Respaldos','Por revisar'])expect(host.textContent).not.toContain(word);
  await act(async()=>host.querySelector<HTMLButtonElement>('button[aria-label="Editar Libro existente"]')!.click());
+ await act(async()=>host.querySelector<HTMLInputElement>('.secondary-categories input')!.click());
+ const status=host.querySelectorAll('select');
+ const availability=Array.from(status).find(el=>el.value==='unknown')!;
+ await act(async()=>{availability.value='loaned';availability.dispatchEvent(new Event('change',{bubbles:true}));});
  const title=host.querySelector<HTMLInputElement>('input[name="title"]')!;
  await act(async()=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!.call(title,'Libro corregido');title.dispatchEvent(new Event('input',{bubbles:true}));});
  await act(async()=>host.querySelector('form')!.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
- expect(rpc).toHaveBeenCalledWith('save_catalog_book',{p_book_id:'book',p_book:{title:'Libro corregido',author:'Autora',category:'Espiritualidad',description:'Texto',isbn:'',cover_url:null}});
+ expect(rpc).toHaveBeenCalledWith('save_catalog_book',{p_book_id:'book',p_book:{title:'Libro corregido',availability:'loaned',secondary_categories:['Biblia y lectio divina'],author:'Autora',category:'Espiritualidad',description:'Texto',isbn:'',cover_url:null}});
 });

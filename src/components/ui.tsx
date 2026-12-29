@@ -3,7 +3,7 @@ import {Link} from 'react-router-dom';
 import {ArrowUpRight,BookOpen,Bookmark,Loader2,MessageCircle,ArrowRight,Check,AlertCircle} from 'lucide-react';
 import {useStore} from '../lib/store';
 import {backend} from '../lib/backend';
-import {formatDate,safeImage,type Book,type Reflection} from '../lib/domain';
+import {bookCategories,availabilityLabels,formatDate,safeImage,type Book,type Reflection} from '../lib/domain';
 export function Spinner(){return <div className="loading" role="status"><Loader2 className="spin" size={23}/><span>Cargando el librero…</span></div>;}
 export function Notice({children,error=false}:{children:ReactNode;error?:boolean}){return <div className={`notice ${error?'error':''}`} role={error?'alert':'status'}><AlertCircle size={18}/><span>{children}</span></div>;}
 export function Empty({title,children,icon='book',action}:{title:string;children:ReactNode;icon?:'book'|'message';action?:ReactNode}){return <div className="empty"><span className="empty-icon">{icon==='book'?<BookOpen size={32} strokeWidth={1.3}/>:<MessageCircle size={32} strokeWidth={1.3}/>}</span><h3>{title}</h3><p>{children}</p>{action}</div>;}
@@ -15,7 +15,11 @@ export function SaveBook({bookId,compact=false}:{bookId:string;compact?:boolean}
  if(!session)return <Link className={compact?'icon-button':'button secondary'} to="/entrar" aria-label={compact?'Entrar para guardar el libro':undefined}>{<Bookmark size={18}/>} {!compact&&'Quiero leer'}</Link>;
  return <><button className={compact?`icon-button ${saved?'saved':''}`:'button secondary'} aria-label={saved?'Quitar de Quiero leer':'Guardar en Quiero leer'} aria-pressed={saved} disabled={busy||!member||member.suspended} onClick={async()=>{setBusy(true);setError('');try{await backend.rpc('set_want_to_read',{p_book_id:bookId,p_saved:!saved});await reload();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}}>{busy?<Loader2 size={18} className="spin"/>:saved?<Check size={18}/>:<Bookmark size={18}/>} {!compact&&(saved?'En mi lista':'Quiero leer')}</button>{error&&<span role="alert" className="field-error">{error}</span>}</>;
 }
-export function BookCard({book,readCount}:{book:Book;readCount?:number}){return <article className="book-card"><Link to={`/biblioteca/${book.id}`} className="cover-link"><Cover book={book}/><span className="cover-arrow"><ArrowUpRight size={20}/></span></Link><div className="book-card-meta"><span className="eyebrow">{book.category}</span><SaveBook bookId={book.id} compact/></div><Link to={`/biblioteca/${book.id}`}><h3>{book.title}</h3></Link><p>{book.author}</p>{readCount!==undefined&&<span className="read-count"><BookOpen size={14}/>{readCount} {readCount===1?'lector':'lectores'}</span>}</article>;}
+export function Availability({book}:{book:Book}) {
+ const state=book.availability ?? 'unknown';
+ return <span className={`availability ${state}`}>{availabilityLabels[state]}</span>;
+}
+export function BookCard({book,readCount}:{book:Book;readCount?:number}){return <article className="book-card"><Link to={`/biblioteca/${book.id}`} className="cover-link"><Cover book={book}/><span className="cover-arrow"><ArrowUpRight size={20}/></span></Link><div className="book-card-meta"><span className="eyebrow">{bookCategories(book).join(" · ")}</span><SaveBook bookId={book.id} compact/></div><Link to={`/biblioteca/${book.id}`}><h3>{book.title}</h3></Link><p>{book.author}</p><Availability book={book}/>{readCount!==undefined&&<span className="read-count"><BookOpen size={14}/>{readCount} {readCount===1?'lector':'lectores'}</span>}</article>;}
 export function ReflectionCard({reflection}:{reflection:Reflection}){
  const {books,profiles}=useStore();
  const [expanded,setExpanded]=useState(false);
